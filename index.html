@@ -220,29 +220,9 @@
       margin-bottom: 14px;
     }
 
-    .condition-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
     .detail-label {
       font-weight: 700;
       color: var(--text-dark);
-    }
-
-    .condition-pill {
-      display: inline-block;
-      background-color: var(--brand-freesia-bg);
-      border: 1.5px solid var(--brand-freesia);
-      color: var(--text-dark);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 2px 10px;
-      border-radius: 6px;
     }
 
     .detail-block {
@@ -426,7 +406,6 @@
               lon: parseFloat(String(row.lon || "").trim()),
               statutory: (row.statutory || "").trim(),
               pmf: (row.pmf || "").trim(),
-              currentCondition: (row.currentCondition || "").trim(),
               regionUrl: (row.regionUrl || "").trim(),
               campaignAdvice: (row.campaignAdvice || "").trim(),
               govOptions: (row.govOptions || "").trim()
@@ -572,10 +551,6 @@
               featuresHtml = `<span class="na-text">Not available</span>`;
             }
 
-            const conditionHtml = site.currentCondition
-              ? `<span class="condition-pill">${escapeHtml(site.currentCondition)}</span>`
-              : `<span class="na-text">Not available</span>`;
-
             const adviceHtml = site.campaignAdvice
               ? escapeHtml(site.campaignAdvice)
               : `<span class="na-text">Not available</span>`;
@@ -593,14 +568,6 @@
                 </div>
 
                 <div class="site-type">${escapeHtml(site.type || "Designated Marine Area")}</div>
-
-              
-
-                <!-- Current Condition (Freesia #F4BF27 small accent) -->
-                <div class="condition-row">
-                  <span class="detail-label">Current Condition:</span>
-                  ${conditionHtml}
-                </div>
 
                 <div class="detail-block">
                   <span class="detail-label">Protected Features:</span> ${featuresHtml}
