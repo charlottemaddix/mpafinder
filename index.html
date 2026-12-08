@@ -491,20 +491,6 @@
 
       searchBtn.disabled = true;
       statusEl.textContent = "Searching...";
-      const gtagFn =
-          typeof window.gtag === "function"
-            ? window.gtag
-            : window.parent && typeof window.parent.gtag === "function"
-              ? window.parent.gtag
-              : null;
-
-        if (gtagFn) {
-          gtagFn("event", "postcode_lookup", {
-            results_count: matches.length,
-            radius_miles: radiusMiles,
-            category: selectedCat
-          });
-        }
       cardsEl.innerHTML = "";
 
       try {
