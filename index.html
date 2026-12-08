@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scottish Inshore MPA and PMF Consultation Finder</title>
 
-  <!-- Leaflet CSS -->
+  <!-- Leaflet CSS -->-
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <style>
@@ -491,6 +491,20 @@
 
       searchBtn.disabled = true;
       statusEl.textContent = "Searching...";
+      const gtagFn =
+          typeof window.gtag === "function"
+            ? window.gtag
+            : window.parent && typeof window.parent.gtag === "function"
+              ? window.parent.gtag
+              : null;
+
+        if (gtagFn) {
+          gtagFn("event", "postcode_lookup", {
+            results_count: matches.length,
+            radius_miles: radiusMiles,
+            category: selectedCat
+          });
+        }
       cardsEl.innerHTML = "";
 
       try {
